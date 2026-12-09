@@ -1,0 +1,9 @@
+.venv
+.env
+.pytest_cache
+**/__pycache__
+artifacts
+data/processed
+data/reference
+reports
+*.db

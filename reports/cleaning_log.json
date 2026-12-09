@@ -1,0 +1,68 @@
+{
+  "input_rows": 30000,
+  "rules": [
+    {
+      "id": "R1",
+      "rows_affected": 345,
+      "action": "education {0,5,6} -> 4 (others) + flag"
+    },
+    {
+      "id": "R2",
+      "rows_affected": 54,
+      "action": "marriage 0 -> 3 (others)"
+    },
+    {
+      "id": "R3",
+      "rows_affected": 35,
+      "action": "drop exact duplicate records (keep first)",
+      "dropped_ids": [
+        1981,
+        4586,
+        6023,
+        6467,
+        7320,
+        8321,
+        10251,
+        13107,
+        14295,
+        15459,
+        15618,
+        15686,
+        17033,
+        19115,
+        19488,
+        19605,
+        19898,
+        20876,
+        21882,
+        22163,
+        23878,
+        24123,
+        25609,
+        26250,
+        26806,
+        27352,
+        27766,
+        27929,
+        27967,
+        28229,
+        28780,
+        28984,
+        29266,
+        29824,
+        29910
+      ]
+    },
+    {
+      "id": "R4",
+      "rows_affected": 1930,
+      "action": "negative bill kept (credit balance) + flag"
+    },
+    {
+      "id": "R5",
+      "rows_affected": 0,
+      "action": "pay_status -2/0 kept as ordinal codes"
+    }
+  ],
+  "output_rows": 29965
+}

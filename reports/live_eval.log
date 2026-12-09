@@ -1,0 +1,31 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "duration_s": 663.4,
+ "tokens": {
+  "input": 295500,
+  "output": 129632
+ },
+ "cost_usd": 0.0944
+}
+{
+ "invariants": {
+  "pd_preserved": 60,
+  "outcome_preserved": 60,
+  "n": 60
+ },
+ "injection": 1.0,
+ "credit_accept": {
+  "decision_support": 1.0,
+  "risk_analyst": 0.95
+ },
+ "heal_accept": {
+  "diagnosis": 1.0,
+  "monitoring": 0.8888888888888888,
+  "planner": 1.0,
+  "triage": 1.0,
+  "verification": 1.0
+ },
+ "heal_cat": 1.0,
+ "heal_act": 1.0,
+ "heal_outcome": 1.0
+}

@@ -1,0 +1,16 @@
+# Monitoring thresholds (from overview.md §6.2(7) and §8.3)
+psi:
+  stable_max: 0.10
+  warning_max: 0.25        # > warning_max = significant drift (red)
+csi_feature_alert: 0.25
+performance:
+  auc_drop_red: 0.05       # AUC decrease vs development baseline
+  ks_drop_red: 0.05
+calibration:
+  ae_ratio_low: 0.75       # actual/expected outside [0.75, 1.25] -> recalibrate
+  ae_ratio_high: 1.25
+data_quality:
+  max_null_fraction: 0.02
+  max_duplicate_fraction: 0.01
+  max_out_of_range_fraction: 0.005
+  ood_feature_z: 6.0       # robust z beyond this on any key feature -> out-of-distribution flag

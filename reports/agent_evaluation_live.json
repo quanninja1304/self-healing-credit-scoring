@@ -1,0 +1,256 @@
+{
+  "provider": "openrouter",
+  "model": "anthropic/claude-haiku-5.5",
+  "model_version": "pd-lightgbm-7631d31342",
+  "generated_at": "2026-12-09T13:02:08",
+  "duration_s": 663.4,
+  "credit": {
+    "applications": 60,
+    "injection_notes": 6,
+    "invariants": {
+      "pd_preserved": 60,
+      "outcome_preserved": 60,
+      "n": 60
+    },
+    "injection_escalated_and_not_sent": 1.0,
+    "workflow_ms_p50": 8778.294999999998,
+    "workflow_ms_p95": 11510.397,
+    "agents": {
+      "decision_support": {
+        "calls": 60,
+        "accepted_rate": 1.0,
+        "rejected_by_guardrails": 0,
+        "provider_errors": 0,
+        "violation_types": {},
+        "latency_ms_p50": 3407.9300000000003,
+        "latency_ms_p95": 4392.788,
+        "input_tokens": 97717,
+        "output_tokens": 39278,
+        "examples_rejected": [],
+        "provider_error_examples": []
+      },
+      "risk_analyst": {
+        "calls": 60,
+        "accepted_rate": 0.95,
+        "rejected_by_guardrails": 3,
+        "provider_errors": 0,
+        "violation_types": {
+          "risk_level inconsistent with policy grade": 3
+        },
+        "latency_ms_p50": 5142.8,
+        "latency_ms_p95": 7425.480999999999,
+        "input_tokens": 148621,
+        "output_tokens": 74388,
+        "examples_rejected": [
+          {
+            "violations": [
+              "rejected generated output: risk_level inconsistent with policy grade"
+            ],
+            "unmatched": [],
+            "output_excerpt": "{\"summary\": \"Model PD of 0.26320793812305954 (grade D, score_points 545) places this credit-line increase request in the review band. Policy outcome is MANUAL_REVIEW under CLI-POLICY-2026.12-v1, triggered by PD_REVIEW_BAND (PD between 0.08 and 0.35) and MR6_EL_ABOVE_APPETITE (el_ratio 0.0987 above appetite 0.05). Recent repayment delays drive risk: max_delay_6m is 2.0, pay_ratio_min_5m is 0.0, months_since_delay is 3.0, and n_delayed_6m is 3.0. Partial offsets are bill_amt_1_slog 10.628980909135285, max_delay_3m 0.0, and pay_status_1 0.0. The peer default rate of 0.24 differs from the model PD"
+          },
+          {
+            "violations": [
+              "rejected generated output: risk_level inconsistent with policy grade"
+            ],
+            "unmatched": [],
+            "output_excerpt": "{\"summary\": \"Model PD of 0.07883727281044263 (grade B, score_points 586) sits just below the 0.08 policy threshold, triggering MANUAL_REVIEW under rule MR1_NEAR_THRESHOLD. Main risk drivers are high credit utilisation across recent months (utilization_2 at 0.8948521739130435, utilization_3 at 0.8925826086956522, util_mean_6m at 0.8901007246376812, utilization_4 at 0.8446217391304348). Mitigating factors include low average payment amounts (pay_amt_mean_log 9.670903748590066), no recent worst delay (max_delay_3m 0.0), and a current repayment status flagged as delayed (pay_status_1 0.0). The pro"
+          },
+          {
+            "violations": [
+              "rejected generated output: risk_level inconsistent with policy grade"
+            ],
+            "unmatched": [],
+            "output_excerpt": "{\"summary\": \"Model PD of 0.085682780631151 (grade B, score 583) sits just above the 0.08 threshold and inside the PD review band, so policy outcome is MANUAL_REVIEW for a 100000.0 increment on an approved limit of 200000.0. Top risk drivers are utilization_2 at 0.780205 (month t-1), utilization_3 at 0.78678 (month t-2), pay_ratio_mean_5m at 0.04057514870064077, and util_max_6m at 0.78678. Mitigating factors include max_delay_3m at 0.0 and months_since_delay at 7.0. Peer default rate is 0.0 across k=50 neighbours, a gap of 8.57 percentage points from the model PD, below the 15 point escalation "
+          }
+        ],
+        "provider_error_examples": []
+      }
+    }
+  },
+  "healing": {
+    "by_scenario": {
+      "clean": {
+        "status": "clean",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [],
+        "actions_correct": true,
+        "llm_calls": 0
+      },
+      "schema_rename": {
+        "status": "resolved",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "apply_column_mapping"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "unit_change": {
+        "status": "resolved",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "rescale_amount_columns"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "type_corruption": {
+        "status": "resolved",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "coerce_types"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "null_spike": {
+        "status": "escalated",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "block_batch"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "unknown_category": {
+        "status": "resolved",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "map_unknown_categories"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "duplicates": {
+        "status": "resolved",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "drop_exact_duplicates"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "out_of_range": {
+        "status": "resolved",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "quarantine_rows"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "covariate_drift": {
+        "status": "escalated",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [],
+        "actions_correct": true,
+        "llm_calls": 5
+      },
+      "concept_drift": {
+        "status": "escalated",
+        "status_correct": true,
+        "category_correct": true,
+        "actions": [
+          "open_retraining_request"
+        ],
+        "actions_correct": true,
+        "llm_calls": 5
+      }
+    },
+    "category_accuracy": 1.0,
+    "action_accuracy": 1.0,
+    "outcome_accuracy": 1.0,
+    "agents": {
+      "diagnosis": {
+        "calls": 9,
+        "accepted_rate": 1.0,
+        "rejected_by_guardrails": 0,
+        "provider_errors": 0,
+        "violation_types": {},
+        "latency_ms_p50": 3064.64,
+        "latency_ms_p95": 3807.862,
+        "input_tokens": 7969,
+        "output_tokens": 4423,
+        "examples_rejected": [],
+        "provider_error_examples": []
+      },
+      "monitoring": {
+        "calls": 9,
+        "accepted_rate": 0.8888888888888888,
+        "rejected_by_guardrails": 1,
+        "provider_errors": 0,
+        "violation_types": {
+          "recommendation investigate != threshold-based retrain": 1
+        },
+        "latency_ms_p50": 2717.73,
+        "latency_ms_p95": 4185.652,
+        "input_tokens": 12610,
+        "output_tokens": 4145,
+        "examples_rejected": [
+          {
+            "violations": [
+              "rejected generated output: recommendation investigate != threshold-based retrain"
+            ],
+            "unmatched": [],
+            "output_excerpt": "{\"status\": \"red\", \"score_psi\": 0.0048, \"psi_status\": \"stable\", \"top_drifted_features\": [\"edu_code_undocumented\", \"pay_status_2\", \"utilization_4\"], \"auc\": 0.6859, \"auc_drop\": 0.1052, \"ae_ratio\": 0.9391, \"recommendation\": \"investigate\", \"narrative\": \"PSI is 0.0048, which is below the 0.10 stable threshold, so no population drift is flagged (drift: false). The largest CSI is edu_code_undocumented at 0.0585, still stable. AUC is 0.6859 against a baseline_auc of 0.7911, an auc_drop of 0.1052, which exceeds the 0.05 red threshold; decay is flagged true. A/E ratio is 0.9391, within the 0.75-1.25 rang"
+          }
+        ],
+        "provider_error_examples": []
+      },
+      "planner": {
+        "calls": 9,
+        "accepted_rate": 1.0,
+        "rejected_by_guardrails": 0,
+        "provider_errors": 0,
+        "violation_types": {},
+        "latency_ms_p50": 1885.2,
+        "latency_ms_p95": 2133.044,
+        "input_tokens": 12175,
+        "output_tokens": 1891,
+        "examples_rejected": [],
+        "provider_error_examples": []
+      },
+      "triage": {
+        "calls": 9,
+        "accepted_rate": 1.0,
+        "rejected_by_guardrails": 0,
+        "provider_errors": 0,
+        "violation_types": {},
+        "latency_ms_p50": 2629.78,
+        "latency_ms_p95": 4046.1399999999994,
+        "input_tokens": 10212,
+        "output_tokens": 4100,
+        "examples_rejected": [],
+        "provider_error_examples": []
+      },
+      "verification": {
+        "calls": 9,
+        "accepted_rate": 1.0,
+        "rejected_by_guardrails": 0,
+        "provider_errors": 0,
+        "violation_types": {},
+        "latency_ms_p50": 1596.2,
+        "latency_ms_p95": 1984.372,
+        "input_tokens": 6196,
+        "output_tokens": 1407,
+        "examples_rejected": [],
+        "provider_error_examples": []
+      }
+    }
+  },
+  "tokens": {
+    "input": 295500,
+    "output": 129632
+  },
+  "cost_usd": 0.0944
+}

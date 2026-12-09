@@ -1,0 +1,62 @@
+# Remediation action allowlist (paper: Listing 1 / principle P4, guarded autonomy).
+# Agents may only propose actions listed here. The executor refuses anything else.
+version: "ACTIONS-2026.12-v1"
+promotion:
+  min_verified_occurrences: 3      # signature resolved this many times with the same verified action -> rule
+
+actions:
+  apply_column_mapping:
+    description: Rename incoming columns to the data-contract names (operates on a copy of the batch)
+    risk: low
+    auto_approve: true
+    max_per_day: 10
+    reversible: true
+  coerce_types:
+    description: Cast columns to contract dtypes; unparseable values become null and are flagged
+    risk: low
+    auto_approve: true
+    max_per_day: 10
+    reversible: true
+  map_unknown_categories:
+    description: Map undocumented categorical codes to the contract's 'other' bucket and flag rows
+    risk: low
+    auto_approve: true
+    max_per_day: 10
+    reversible: true
+  drop_exact_duplicates:
+    description: Remove exact duplicate records (same client id and payload)
+    risk: low
+    auto_approve: true
+    max_per_day: 10
+    reversible: true
+  quarantine_rows:
+    description: Hold back rows that violate hard constraints; score the rest
+    risk: medium
+    auto_approve: false
+    requires: {diagnosis_confidence_min: 0.7, max_fraction: 0.05}
+    max_per_day: 5
+    reversible: true
+  rescale_amount_columns:
+    description: Divide monetary columns by a detected unit factor (e.g. 1000) after unit-change diagnosis
+    risk: medium
+    auto_approve: false
+    requires: {diagnosis_confidence_min: 0.8}
+    max_per_day: 3
+    reversible: true
+  block_batch:
+    description: Stop scoring the batch and escalate to the data owner
+    risk: low
+    auto_approve: true
+    max_per_day: 20
+    reversible: true
+  open_retraining_request:
+    description: Open a retraining request (challenger trained offline; promotion is human-only)
+    risk: medium
+    auto_approve: false
+    max_per_day: 1
+    reversible: true
+  promote_model:
+    description: Replace the champion model
+    risk: high
+    auto_approve: never
+    reversible: false

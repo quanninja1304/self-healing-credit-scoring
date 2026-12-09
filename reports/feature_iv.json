@@ -1,0 +1,212 @@
+[
+  {
+    "feature": "pay_status_1",
+    "iv": 0.8839,
+    "strength": "strong",
+    "description": "Repayment status month t-0"
+  },
+  {
+    "feature": "n_delayed_6m",
+    "iv": 0.8537,
+    "strength": "strong",
+    "description": "Number of months with delay >= 1 in 6m"
+  },
+  {
+    "feature": "n_delayed_3m",
+    "iv": 0.842,
+    "strength": "strong",
+    "description": "Number of months with delay >= 1 in last 3m"
+  },
+  {
+    "feature": "months_since_delay",
+    "iv": 0.8044,
+    "strength": "strong",
+    "description": "Months since most recent delay (7 = never delayed in window)"
+  },
+  {
+    "feature": "max_delay_6m",
+    "iv": 0.7603,
+    "strength": "strong",
+    "description": "Worst repayment delay (months) over 6m"
+  },
+  {
+    "feature": "max_delay_3m",
+    "iv": 0.7543,
+    "strength": "strong",
+    "description": "Worst repayment delay over last 3m"
+  },
+  {
+    "feature": "pay_status_2",
+    "iv": 0.5606,
+    "strength": "strong",
+    "description": "Repayment status month t-1"
+  },
+  {
+    "feature": "n_zero_payment_5m",
+    "iv": 0.4236,
+    "strength": "strong",
+    "description": "Months with zero payment while a positive bill was due"
+  },
+  {
+    "feature": "pay_status_3",
+    "iv": 0.4044,
+    "strength": "strong",
+    "description": "Repayment status month t-2"
+  },
+  {
+    "feature": "pay_ratio_min_5m",
+    "iv": 0.3944,
+    "strength": "strong",
+    "description": "Minimum monthly payment ratio"
+  },
+  {
+    "feature": "pay_status_4",
+    "iv": 0.3501,
+    "strength": "strong",
+    "description": "Repayment status month t-3"
+  },
+  {
+    "feature": "pay_status_5",
+    "iv": 0.3139,
+    "strength": "strong",
+    "description": "Repayment status month t-4"
+  },
+  {
+    "feature": "delay_trend",
+    "iv": 0.2804,
+    "strength": "medium",
+    "description": "pay_status_1 minus mean(pay_status_4..6) (worsening > 0)"
+  },
+  {
+    "feature": "pay_status_6",
+    "iv": 0.2622,
+    "strength": "medium",
+    "description": "Repayment status month t-5"
+  },
+  {
+    "feature": "pay_amt_mean_log",
+    "iv": 0.1891,
+    "strength": "medium",
+    "description": "log(1 + mean payment amount 6m)"
+  },
+  {
+    "feature": "credit_limit_log",
+    "iv": 0.1712,
+    "strength": "medium",
+    "description": "log(1 + current credit limit)"
+  },
+  {
+    "feature": "pay_ratio_1",
+    "iv": 0.1455,
+    "strength": "medium",
+    "description": "Latest payment / previous bill"
+  },
+  {
+    "feature": "bill_cv",
+    "iv": 0.1425,
+    "strength": "medium",
+    "description": "Coefficient of variation of bill amounts (winsorised)"
+  },
+  {
+    "feature": "util_mean_6m",
+    "iv": 0.1166,
+    "strength": "medium",
+    "description": "Mean utilisation over 6m"
+  },
+  {
+    "feature": "pay_ratio_mean_5m",
+    "iv": 0.1094,
+    "strength": "medium",
+    "description": "Mean of pay_amt_m / bill_amt_(m+1), m=1..5 (fully paid = 1; capped)"
+  },
+  {
+    "feature": "utilization_5",
+    "iv": 0.1074,
+    "strength": "medium",
+    "description": "bill_amt_5 / credit_limit (winsorised)"
+  },
+  {
+    "feature": "utilization_6",
+    "iv": 0.1066,
+    "strength": "medium",
+    "description": "bill_amt_6 / credit_limit (winsorised)"
+  },
+  {
+    "feature": "utilization_4",
+    "iv": 0.0953,
+    "strength": "weak",
+    "description": "bill_amt_4 / credit_limit (winsorised)"
+  },
+  {
+    "feature": "util_max_6m",
+    "iv": 0.084,
+    "strength": "weak",
+    "description": "Max utilisation over 6m"
+  },
+  {
+    "feature": "utilization_3",
+    "iv": 0.0794,
+    "strength": "weak",
+    "description": "bill_amt_3 / credit_limit (winsorised)"
+  },
+  {
+    "feature": "utilization_2",
+    "iv": 0.073,
+    "strength": "weak",
+    "description": "bill_amt_2 / credit_limit (winsorised)"
+  },
+  {
+    "feature": "bill_growth",
+    "iv": 0.065,
+    "strength": "weak",
+    "description": "(bill_amt_1 - bill_amt_6) / credit_limit (winsorised)"
+  },
+  {
+    "feature": "utilization_1",
+    "iv": 0.0571,
+    "strength": "weak",
+    "description": "bill_amt_1 / credit_limit (winsorised)"
+  },
+  {
+    "feature": "util_trend",
+    "iv": 0.0541,
+    "strength": "weak",
+    "description": "utilization_1 minus mean(utilization_4..6)"
+  },
+  {
+    "feature": "n_paid_duly_6m",
+    "iv": 0.0386,
+    "strength": "weak",
+    "description": "Months with status -1 (paid duly)"
+  },
+  {
+    "feature": "bill_amt_1_slog",
+    "iv": 0.0136,
+    "strength": "useless",
+    "description": "Signed log of latest bill"
+  },
+  {
+    "feature": "education",
+    "iv": 0.0101,
+    "strength": "useless",
+    "description": "Education code (1 grad, 2 univ, 3 high school, 4 other)"
+  },
+  {
+    "feature": "has_credit_balance",
+    "iv": 0.0095,
+    "strength": "useless",
+    "description": "Any negative bill in 6m (credit balance)"
+  },
+  {
+    "feature": "n_no_consumption_6m",
+    "iv": 0.0088,
+    "strength": "useless",
+    "description": "Months with status -2"
+  },
+  {
+    "feature": "edu_code_undocumented",
+    "iv": 0.0,
+    "strength": "useless",
+    "description": "Source education code was undocumented (0/5/6)"
+  }
+]

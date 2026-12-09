@@ -1,0 +1,88 @@
+{"ts": "2026-12-08T19:10:55", "level": "INFO", "logger": "creditscore.train", "msg": "fit_rule_based.start"}
+{"ts": "2026-12-08T19:10:55", "level": "INFO", "logger": "creditscore.train", "msg": "fit_rule_based.end", "duration_s": 0.006}
+{"ts": "2026-12-08T19:10:55", "level": "INFO", "logger": "creditscore.train", "msg": "fit_woe_logistic.start"}
+{"ts": "2026-12-08T19:10:57", "level": "INFO", "logger": "creditscore.train", "msg": "fit_woe_logistic.end", "duration_s": 1.063}
+{"ts": "2026-12-08T19:10:57", "level": "INFO", "logger": "creditscore.train", "msg": "tune_lightgbm.start", "trials": 40}
+{"ts": "2026-12-08T19:13:06", "level": "INFO", "logger": "creditscore.train", "msg": "tune_lightgbm.end", "trials": 40, "duration_s": 129.45}
+{"ts": "2026-12-08T19:13:06", "level": "INFO", "logger": "creditscore.train", "msg": "tune_xgboost.start"}
+{"ts": "2026-12-08T19:16:52", "level": "INFO", "logger": "creditscore.train", "msg": "tune_xgboost.end", "duration_s": 226.47}
+{"ts": "2026-12-08T19:17:07", "level": "INFO", "logger": "creditscore.train", "msg": "explain.start"}
+{"ts": "2026-12-08T19:17:07", "level": "INFO", "logger": "creditscore.train", "msg": "explain.end", "duration_s": 0.459}
+{"ts": "2026-12-08T19:17:11", "level": "INFO", "logger": "creditscore.train", "msg": "german_replication.start"}
+{"ts": "2026-12-08T19:17:11", "level": "INFO", "logger": "creditscore.train", "msg": "german_replication.end", "duration_s": 0.136}
+{"ts": "2026-12-08T19:17:12", "level": "INFO", "logger": "creditscore.train", "msg": "train.done", "version": "pd-lightgbm-7631d31342", "champion": "lightgbm", "test_auc": 0.7911105089132289, "duration_s": 376.2}
+{
+  "version": "pd-lightgbm-7631d31342",
+  "selection": {
+    "rule": "best GBM by validation AUC unless gain over WOE scorecard < 0.005 (then scorecard, for interpretability)",
+    "valid_auc": {
+      "rule_based": 0.7293014138291997,
+      "woe_logistic": 0.7631212347146503,
+      "lightgbm": 0.7746238875632996,
+      "xgboost": 0.7732785570261467
+    },
+    "best_gbm": "lightgbm",
+    "gain_over_scorecard": 0.011502652848649264,
+    "champion": "lightgbm"
+  },
+  "comparison": [
+    {
+      "model": "rule_based",
+      "cv_auc_train": NaN,
+      "valid_auc": 0.7293014138291997,
+      "test_auc": 0.7355812658501122,
+      "test_gini": 0.4711625317002244,
+      "test_ks": 0.40217295403269515,
+      "test_pr_auc": 0.48082340316252403,
+      "test_brier": 0.13878731322603935,
+      "test_ece": 0.009920460695179177,
+      "test_oe": 1.0223781311735871,
+      "calibration": "none",
+      "decile_monotone": false
+    },
+    {
+      "model": "woe_logistic",
+      "cv_auc_train": 0.7783986942993684,
+      "valid_auc": 0.7631212347146503,
+      "test_auc": 0.7736208079513389,
+      "test_gini": 0.5472416159026778,
+      "test_ks": 0.4182369326560708,
+      "test_pr_auc": 0.5453362430837257,
+      "test_brier": 0.13616978148889197,
+      "test_ece": 0.021492308581897816,
+      "test_oe": 1.00636763635716,
+      "calibration": "none",
+      "decile_monotone": false
+    },
+    {
+      "model": "lightgbm",
+      "cv_auc_train": 0.7895496028753268,
+      "valid_auc": 0.7746238875632996,
+      "test_auc": 0.7911105089132289,
+      "test_gini": 0.5822210178264577,
+      "test_ks": 0.43904426994710466,
+      "test_pr_auc": 0.5687469341935573,
+      "test_brier": 0.13301377056524233,
+      "test_ece": 0.013292060517956263,
+      "test_oe": 1.0052792445260454,
+      "calibration": "none",
+      "decile_monotone": true
+    },
+    {
+      "model": "xgboost",
+      "cv_auc_train": 0.7896310494048836,
+      "valid_auc": 0.7732785570261467,
+      "test_auc": 0.79147077729742,
+      "test_gini": 0.58294155459484,
+      "test_ks": 0.43688055895167155,
+      "test_pr_auc": 0.5691666272461375,
+      "test_brier": 0.13295347381463907,
+      "test_ece": 0.01202999908727576,
+      "test_oe": 1.0079819844106128,
+      "calibration": "none",
+      "decile_monotone": true
+    }
+  ],
+  "duration_s": 376.2
+}
+exit=0

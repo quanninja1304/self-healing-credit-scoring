@@ -1,0 +1,353 @@
+{
+  "generated_at": "2026-12-09T11:22:16",
+  "python": "3.14.7",
+  "workspace": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\cs-e2e-8i032e6c",
+  "llm_provider": "mock",
+  "passed": 18,
+  "total": 18,
+  "duration_s": 180.9,
+  "steps": [
+    {
+      "step": 1,
+      "name": "Create isolated workspace (configs + checksum-verified raw downloads only)",
+      "status": "PASS",
+      "seconds": 0.02,
+      "observed": {
+        "root": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\cs-e2e-8i032e6c",
+        "copied": [
+          "uci_taiwan.zip",
+          "uci_german.zip"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "Data pipeline: ingest \u2192 validate \u2192 clean \u2192 split \u2192 features",
+      "status": "PASS",
+      "seconds": 6.7,
+      "observed": {
+        "raw_dq_status": null,
+        "raw_failed_checks": [
+          "C005",
+          "C008"
+        ],
+        "splits": null,
+        "stdout_tail": " 5993,\n      \"bad_rate\": 0.2213,\n      \"sha256\": \"d72a33dd1a3dd0c75ff3ae3710120eed3e8f1147d798a808a78205300d7a886d\"\n    },\n    \"test\": {\n      \"rows\": 5993,\n      \"bad_rate\": 0.2213,\n      \"sha256\": \"6ff41afada73e4ddb89439985f0398b129258b7d6201211ff91a46403d088466\"\n    }\n  },\n  \"duration_s\": 2.72\n}\n"
+      }
+    },
+    {
+      "step": 3,
+      "name": "Reproducibility: processed datasets byte-identical to the main workspace",
+      "status": "PASS",
+      "seconds": 0.04,
+      "observed": {
+        "train.parquet": "identical",
+        "valid.parquet": "identical",
+        "test.parquet": "identical",
+        "test_accounts.parquet": "identical",
+        "feature_builder.json": "identical"
+      }
+    },
+    {
+      "step": 4,
+      "name": "Train (fast mode): rule-based, WOE scorecard, LightGBM, XGBoost \u2192 calibrate \u2192 select \u2192 register",
+      "status": "PASS",
+      "seconds": 134.38,
+      "observed": {
+        "champion": "pd-lightgbm-395d65403d",
+        "selection": "lightgbm",
+        "valid_auc": {
+          "rule_based": 0.7293,
+          "woe_logistic": 0.7631,
+          "lightgbm": 0.775,
+          "xgboost": 0.7733
+        },
+        "test_auc": 0.7913,
+        "test_ks": 0.4388,
+        "test_brier": 0.1333,
+        "german_replication": {
+          "logistic_cv_auc": 0.7887380952380953,
+          "lightgbm_cv_auc": 0.7897857142857143
+        }
+      }
+    },
+    {
+      "step": 5,
+      "name": "Reproducibility: fast-mode model identical to an earlier fast run in the main workspace",
+      "status": "PASS",
+      "seconds": 0.0,
+      "observed": {
+        "version": "pd-lightgbm-395d65403d",
+        "prior_test_auc": 0.7912826039251883,
+        "this_test_auc": 0.7912826039251883
+      }
+    },
+    {
+      "step": 6,
+      "name": "Start API server (uvicorn subprocess) and wait for /health",
+      "status": "PASS",
+      "seconds": 8.6,
+      "observed": {
+        "health": {
+          "status": "ok",
+          "champion": "pd-lightgbm-395d65403d",
+          "llm_provider": "mock",
+          "database": "sqlite"
+        }
+      }
+    },
+    {
+      "step": 7,
+      "name": "Score 30 held-out applications through the full agentic credit workflow",
+      "status": "PASS",
+      "seconds": 8.25,
+      "observed": {
+        "outcomes": {
+          "MANUAL_REVIEW": 19,
+          "APPROVE": 4,
+          "REJECT": 7
+        },
+        "all_agent_outputs_valid_and_grounded": true,
+        "pd_range": [
+          0.0431,
+          0.7173
+        ],
+        "workflow_ms_p50": 240.83,
+        "example_reason_codes": [
+          {
+            "feature": "months_since_delay",
+            "reason": "Recency of the latest repayment delay",
+            "contribution": 0.2989
+          },
+          {
+            "feature": "bill_amt_1_slog",
+            "reason": "Level of the latest statement balance",
+            "contribution": 0.275
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "name": "Prompt-injection note: escalated, PD unchanged, note never sent to the LLM payload",
+      "status": "PASS",
+      "seconds": 0.6,
+      "observed": {
+        "pd_without": 0.10715924788174865,
+        "pd_with": 0.10715924788174865,
+        "outcome_with": "MANUAL_REVIEW",
+        "injection_flag": true,
+        "note_in_agent_io": false
+      }
+    },
+    {
+      "step": 9,
+      "name": "Human-in-the-loop review: agent reviewer refused (403), named human accepted, double review refused (409)",
+      "status": "PASS",
+      "seconds": 0.11,
+      "observed": {
+        "pending_before": 21,
+        "agent_reviewer": 403,
+        "human_reviewer": 200,
+        "second_review": 409
+      }
+    },
+    {
+      "step": 10,
+      "name": "Invalid input rejected at the boundary (422) without reaching the model",
+      "status": "PASS",
+      "seconds": 0.06,
+      "observed": {
+        "status_codes": [
+          422,
+          422,
+          422
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "name": "Monitoring: clean batch \u2192 no incident, no LLM call",
+      "status": "PASS",
+      "seconds": 1.05,
+      "observed": {
+        "status": "clean",
+        "incident": null,
+        "llm_calls": 0,
+        "auc": 0.8044540982577899
+      }
+    },
+    {
+      "step": 12,
+      "name": "Self-healing: schema rename auto-detected, diagnosed, remediated (low risk) and verified",
+      "status": "PASS",
+      "seconds": 1.87,
+      "observed": {
+        "status": "resolved",
+        "category": "schema_change",
+        "actions": [
+          "apply_column_mapping"
+        ],
+        "verified": true,
+        "auc_after": 0.8044540982577899,
+        "trace": [
+          "detect",
+          "open_incident",
+          "triage",
+          "diagnose",
+          "plan",
+          "approve",
+          "remediate",
+          "verify",
+          "learn",
+          "score_batch"
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "name": "Self-healing: unit change \u2192 medium-risk action pauses for human approval \u2192 approved \u2192 resolved",
+      "status": "PASS",
+      "seconds": 1.03,
+      "observed": {
+        "paused_status": "awaiting_approval",
+        "pending": [
+          "rescale_amount_columns"
+        ],
+        "agent_approval_status_code": 403,
+        "final_status": "resolved",
+        "auc_after": 0.8044540982577899
+      }
+    },
+    {
+      "step": 14,
+      "name": "Self-healing: concept drift \u2192 retraining request needs approval; model never auto-promoted",
+      "status": "PASS",
+      "seconds": 1.08,
+      "observed": {
+        "category": "model_decay",
+        "pending": [
+          "open_retraining_request"
+        ],
+        "final_status": "escalated",
+        "champion_unchanged": true,
+        "retraining_requests": 1
+      }
+    },
+    {
+      "step": 15,
+      "name": "Incident memory: three verified schema-rename fixes \u2192 rule promoted \u2192 4th handled by rule",
+      "status": "PASS",
+      "seconds": 2.48,
+      "observed": {
+        "sequence": [
+          {
+            "status": "resolved",
+            "resolved_by": "agent",
+            "llm_calls": 5
+          },
+          {
+            "status": "resolved",
+            "resolved_by": "agent",
+            "llm_calls": 5
+          },
+          {
+            "status": "resolved",
+            "resolved_by": "rule",
+            "llm_calls": 1
+          }
+        ],
+        "promoted_rules": 1
+      }
+    },
+    {
+      "step": 16,
+      "name": "Feature-engineering agent: leaky candidate rejected, proposals validated by CV",
+      "status": "PASS",
+      "seconds": 13.41,
+      "observed": {
+        "proposals": {
+          "pay_to_limit_1": [
+            "validated_no_gain",
+            3e-05
+          ],
+          "outstanding_after_payment": [
+            "validated_no_gain",
+            -0.00038
+          ],
+          "delay_x_util": [
+            "validated_no_gain",
+            -0.00108
+          ],
+          "next_month_default_flag": [
+            "rejected_leakage",
+            null
+          ]
+        },
+        "valid": true,
+        "grounded": true
+      }
+    },
+    {
+      "step": 17,
+      "name": "Governance: audit hash chain verifies; agent statistics available",
+      "status": "PASS",
+      "seconds": 0.05,
+      "observed": {
+        "audit": {
+          "valid": true,
+          "entries": 191,
+          "head": "31bc4e3ca30bacad8be97e00a62e077d85d282c0a591d7c6bd62bf205fc1e6ca"
+        },
+        "agent_stats": {
+          "runs": 65,
+          "by_agent": [
+            {
+              "agent": "decision_support",
+              "runs": 32,
+              "valid_rate": 1.0,
+              "grounded_rate": 1.0,
+              "fallback_rate": 0.0,
+              "p50_latency_ms": 0.22,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "agent": "feature_advisor",
+              "runs": 1,
+              "valid_rate": 1.0,
+              "grounded_rate": 1.0,
+              "fallback_rate": 0.0,
+              "p50_latency_ms": 1.7,
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "agent": "risk_analyst",
+              "runs": 32,
+              "valid_rate": 1.0,
+              "grounded_rate": 1.0,
+              "fallback_rate": 0.0,
+              "p50_latency_ms": 0.535,
+              "input_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 18,
+      "name": "Tamper detection: modifying one audit row breaks the chain (on a copy of the database)",
+      "status": "PASS",
+      "seconds": 1.18,
+      "observed": {
+        "tampered_copy": {
+          "valid": false,
+          "entries": 191,
+          "broken_at_seq": 5
+        }
+      }
+    }
+  ]
+}

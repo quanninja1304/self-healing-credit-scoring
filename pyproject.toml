@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creditscore"
+version = "1.0.0"
+description = "Agentic credit scoring platform: PD modelling + deterministic policy + guarded self-healing agents"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "e2e: end-to-end tests (slower; run full workflow)",
+  "integration: integration tests",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

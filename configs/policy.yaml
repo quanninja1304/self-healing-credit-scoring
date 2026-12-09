@@ -1,0 +1,47 @@
+# Credit decision policy: deterministic, versioned. Changing any value requires a new version string.
+# The model supplies the PD. This policy (not the model, not an agent) produces the decision.
+version: "CLI-POLICY-2026.12-v1"
+product: credit_line_increase
+
+risk_grades:            # calibrated 1-month PD upper bounds (inclusive), ordered
+  - {grade: A, max_pd: 0.05}
+  - {grade: B, max_pd: 0.10}
+  - {grade: C, max_pd: 0.20}
+  - {grade: D, max_pd: 0.35}
+  - {grade: E, max_pd: 1.00}
+
+thresholds:
+  approve_max_pd: 0.08        # auto-approve only at or below this PD
+  reject_min_pd: 0.35         # auto-reject at or above this PD
+  near_threshold_band: 0.01   # PD within +/- band of a threshold -> manual review
+  max_el_ratio: 0.05          # EL on increment / increment must be <= this to auto-approve
+
+expected_loss:
+  lgd: 0.75
+  ccf: 0.50
+
+limits:
+  max_increase_ratio: 1.0     # requested increase above 100% of current limit -> manual review
+  max_auto_increase: 200000   # NT$; larger increments always go to a human
+
+knock_out_rules:              # any hit -> REJECT regardless of PD
+  - id: KO1_SEVERE_CURRENT_DELINQUENCY
+    description: Current repayment status is 3+ months delayed
+    field: pay_status_1
+    op: ">="
+    value: 3
+  - id: KO2_OVER_LIMIT_SEVERE
+    description: Latest bill exceeds 150% of the current credit limit
+    field: utilization_1
+    op: ">"
+    value: 1.5
+
+manual_review_triggers:
+  - id: MR1_NEAR_THRESHOLD
+  - id: MR2_DATA_QUALITY_FLAG
+  - id: MR3_OUT_OF_DISTRIBUTION
+  - id: MR4_LARGE_INCREASE
+  - id: MR5_AGENT_ESCALATION
+  - id: MR6_EL_ABOVE_APPETITE
+
+reason_code_count: 4

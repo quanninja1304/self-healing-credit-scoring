@@ -1,0 +1,57 @@
+# docker compose up --build             -> postgres + pipeline (one-off) + api + ui
+# The pipeline job downloads the UCI data (checksum-verified), builds features and trains (fast mode by default).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: creditscore
+      POSTGRES_USER: creditscore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U creditscore"]
+      interval: 5s
+      retries: 20
+
+  pipeline:
+    build: .
+    command: sh -c "python -m creditscore.pipelines.data_pipeline && python -m creditscore.pipelines.train_pipeline"
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://creditscore:${POSTGRES_PASSWORD:-change-me-local-only}@postgres:5432/creditscore
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-haiku-5.5}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      CS_FAST: ${CS_FAST:-1}
+    volumes: &vols [data:/app/data, artifacts:/app/artifacts, reports:/app/reports]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  api:
+    build: .
+    environment: *env
+    volumes: *vols
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      pipeline: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 10s
+      retries: 12
+
+  ui:
+    build: .
+    command: streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  pgdata: {}
+  data: {}
+  artifacts: {}
+  reports: {}

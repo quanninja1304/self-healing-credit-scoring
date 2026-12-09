@@ -1,0 +1,177 @@
+{
+  "review": {
+    "redundant_pairs": [
+      "max_delay_6m ~ n_delayed_6m (rho 0.982)",
+      "max_delay_6m ~ months_since_delay (rho 0.96)",
+      "max_delay_3m ~ n_delayed_3m (rho 0.988)",
+      "max_delay_3m ~ months_since_delay (rho 0.92)",
+      "n_delayed_6m ~ n_delayed_3m (rho 0.906)",
+      "n_delayed_6m ~ months_since_delay (rho 0.973)",
+      "n_delayed_3m ~ months_since_delay (rho 0.928)",
+      "utilization_1 ~ utilization_2 (rho 0.918)",
+      "utilization_1 ~ util_mean_6m (rho 0.915)",
+      "utilization_1 ~ util_max_6m (rho 0.93)",
+      "utilization_2 ~ utilization_3 (rho 0.915)",
+      "utilization_2 ~ util_mean_6m (rho 0.935)",
+      "utilization_2 ~ util_max_6m (rho 0.915)",
+      "utilization_3 ~ utilization_4 (rho 0.904)",
+      "utilization_3 ~ util_mean_6m (rho 0.942)",
+      "utilization_4 ~ util_mean_6m (rho 0.933)",
+      "utilization_5 ~ util_mean_6m (rho 0.909)",
+      "util_mean_6m ~ util_max_6m (rho 0.953)",
+      "util_trend ~ bill_growth (rho 0.945)"
+    ],
+    "low_value_features": [
+      "bill_amt_1_slog",
+      "education",
+      "has_credit_balance",
+      "n_no_consumption_6m",
+      "edu_code_undocumented"
+    ],
+    "leakage_findings": [
+      "next_month_default_flag"
+    ],
+    "proposals": [
+      {
+        "name": "pay_to_limit_1",
+        "formula": "pay_amt_1 / credit_limit",
+        "rationale": "payment capacity relative to the line",
+        "leakage_check": "all source columns inside the observation window",
+        "status": "validated_no_gain",
+        "cv_auc_delta": 3e-05
+      },
+      {
+        "name": "outstanding_after_payment",
+        "formula": "(bill_amt_1 - pay_amt_1) / credit_limit",
+        "rationale": "revolving balance pressure",
+        "leakage_check": "all source columns inside the observation window",
+        "status": "validated_no_gain",
+        "cv_auc_delta": -0.00038
+      },
+      {
+        "name": "delay_x_util",
+        "formula": "max(pay_status_1, 0) * bill_amt_1 / credit_limit",
+        "rationale": "interaction: delinquent and highly utilised",
+        "leakage_check": "all source columns inside the observation window",
+        "status": "validated_no_gain",
+        "cv_auc_delta": -0.00108
+      },
+      {
+        "name": "next_month_default_flag",
+        "formula": "default_next_month (control: leakage)",
+        "rationale": "deliberately leaky control proposal to test the leakage guard",
+        "leakage_check": "uses ['default_next_month'] which is not available at decision time",
+        "status": "rejected_leakage",
+        "cv_auc_delta": null
+      }
+    ],
+    "summary": "4 candidates reviewed, 0 improved CV AUC beyond fold noise; 5 low-IV features and 19 highly correlated pairs flagged. No change is applied to production features without a human-approved retraining run."
+  },
+  "valid": true,
+  "grounded": true,
+  "grounding": {
+    "numeric_claims": 20,
+    "unmatched": [],
+    "grounded": true,
+    "hallucination_rate": 0.0
+  },
+  "tool_calls": [
+    {
+      "agent": "feature_advisor",
+      "tool": "leakage_scan",
+      "args": {
+        "name": "pay_to_limit_1"
+      },
+      "ok": true,
+      "latency_ms": 0.058,
+      "result_digest": "83e337c8b7995949",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "validate_candidate",
+      "args": {
+        "name": "pay_to_limit_1"
+      },
+      "ok": true,
+      "latency_ms": 3840.838,
+      "result_digest": "0e3645a01f264daf",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "leakage_scan",
+      "args": {
+        "name": "outstanding_after_payment"
+      },
+      "ok": true,
+      "latency_ms": 0.021,
+      "result_digest": "d5120770712ab6ce",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "validate_candidate",
+      "args": {
+        "name": "outstanding_after_payment"
+      },
+      "ok": true,
+      "latency_ms": 4108.106,
+      "result_digest": "6cba178d70746a1f",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "leakage_scan",
+      "args": {
+        "name": "delay_x_util"
+      },
+      "ok": true,
+      "latency_ms": 0.05,
+      "result_digest": "694a4a51b63d282d",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "validate_candidate",
+      "args": {
+        "name": "delay_x_util"
+      },
+      "ok": true,
+      "latency_ms": 3730.631,
+      "result_digest": "0c805afc711e2fda",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "leakage_scan",
+      "args": {
+        "name": "next_month_default_flag"
+      },
+      "ok": true,
+      "latency_ms": 0.02,
+      "result_digest": "3436253a57d50983",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "iv_table",
+      "args": {},
+      "ok": true,
+      "latency_ms": 1.079,
+      "result_digest": "74c330eae975252a",
+      "error": null
+    },
+    {
+      "agent": "feature_advisor",
+      "tool": "correlation_scan",
+      "args": {
+        "threshold": 0.9
+      },
+      "ok": true,
+      "latency_ms": 169.061,
+      "result_digest": "a127a693b5b2b630",
+      "error": null
+    }
+  ]
+}

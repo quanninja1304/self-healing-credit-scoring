@@ -1,0 +1,21 @@
+# Pinned to the versions the test suite, E2E run and evaluation were executed with (Python 3.14.7, Windows 10).
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+xgboost==3.4.1
+optuna==5.1.0
+shap==0.54.1
+joblib==1.6.0
+pydantic==2.14.4
+PyYAML==6.0.4
+SQLAlchemy==2.1.10
+fastapi==0.165.2
+uvicorn==0.56.0
+httpx==0.29.0
+streamlit==1.68.0
+altair==6.4.0
+# optional LLM provider (only used when LLM_PROVIDER=anthropic; untested here - no credentials)
+anthropic==2.18.0

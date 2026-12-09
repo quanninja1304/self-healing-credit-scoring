@@ -1,0 +1,1595 @@
+{
+  "dataset": "uci_taiwan_clean",
+  "contract": "account_behaviour_feed@1.0",
+  "rows": 29965,
+  "columns": 25,
+  "created_at": "2026-12-08T17:59:38Z",
+  "checks": [
+    {
+      "check_id": "C001",
+      "name": "required_column_present",
+      "column": null,
+      "severity": "info",
+      "passed": true,
+      "observed": "25 present",
+      "threshold": null,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "client_id",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "client_id",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "client_id",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 1.0,
+        "max": 30000.0
+      },
+      "threshold": [
+        1,
+        null
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "credit_limit",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "credit_limit",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "credit_limit",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 10000.0,
+        "max": 1000000.0
+      },
+      "threshold": [
+        1000,
+        5000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "sex",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "sex",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "sex",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        1,
+        2
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "education",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "education",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "education",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "education",
+      "severity": "warning",
+      "passed": true,
+      "observed": {},
+      "threshold": "documented codes only",
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "marriage",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "marriage",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "marriage",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "marriage",
+      "severity": "warning",
+      "passed": true,
+      "observed": {},
+      "threshold": "documented codes only",
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "age",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "age",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "age",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 21.0,
+        "max": 79.0
+      },
+      "threshold": [
+        18,
+        100
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_status_1",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_status_1",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "pay_status_1",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "pay_status_1",
+      "severity": "warning",
+      "passed": false,
+      "observed": {
+        "0": 14737,
+        "-2": 2750
+      },
+      "threshold": "documented codes only",
+      "affected_rows": 17487,
+      "sample_ids": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_status_2",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_status_2",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "pay_status_2",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "pay_status_2",
+      "severity": "warning",
+      "passed": false,
+      "observed": {
+        "0": 15730,
+        "-2": 3752
+      },
+      "threshold": "documented codes only",
+      "affected_rows": 19482,
+      "sample_ids": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_status_3",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_status_3",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "pay_status_3",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "pay_status_3",
+      "severity": "warning",
+      "passed": false,
+      "observed": {
+        "0": 15764,
+        "-2": 4055
+      },
+      "threshold": "documented codes only",
+      "affected_rows": 19819,
+      "sample_ids": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_status_4",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_status_4",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "pay_status_4",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "pay_status_4",
+      "severity": "warning",
+      "passed": false,
+      "observed": {
+        "0": 16455,
+        "-2": 4318
+      },
+      "threshold": "documented codes only",
+      "affected_rows": 20773,
+      "sample_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_status_5",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_status_5",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "pay_status_5",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "pay_status_5",
+      "severity": "warning",
+      "passed": false,
+      "observed": {
+        "0": 16947,
+        "-2": 4516
+      },
+      "threshold": "documented codes only",
+      "affected_rows": 21463,
+      "sample_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_status_6",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_status_6",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "pay_status_6",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C005",
+      "name": "undocumented_code",
+      "column": "pay_status_6",
+      "severity": "warning",
+      "passed": false,
+      "observed": {
+        "0": 16286,
+        "-2": 4865
+      },
+      "threshold": "documented codes only",
+      "affected_rows": 21151,
+      "sample_ids": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "detail": "code observed in source but not in documentation"
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "bill_amt_1",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "bill_amt_1",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "bill_amt_1",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": -165580.0,
+        "max": 964511.0
+      },
+      "threshold": [
+        -1000000,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "bill_amt_2",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "bill_amt_2",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "bill_amt_2",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": -69777.0,
+        "max": 983931.0
+      },
+      "threshold": [
+        -1000000,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "bill_amt_3",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "bill_amt_3",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "bill_amt_3",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": -157264.0,
+        "max": 1664089.0
+      },
+      "threshold": [
+        -1000000,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "bill_amt_4",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "bill_amt_4",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "bill_amt_4",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": -170000.0,
+        "max": 891586.0
+      },
+      "threshold": [
+        -1000000,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "bill_amt_5",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "bill_amt_5",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "bill_amt_5",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": -81334.0,
+        "max": 927171.0
+      },
+      "threshold": [
+        -1000000,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "bill_amt_6",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "bill_amt_6",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "bill_amt_6",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": -339603.0,
+        "max": 961664.0
+      },
+      "threshold": [
+        -1000000,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_amt_1",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_amt_1",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "pay_amt_1",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 0.0,
+        "max": 873552.0
+      },
+      "threshold": [
+        0,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_amt_2",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_amt_2",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "pay_amt_2",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 0.0,
+        "max": 1684259.0
+      },
+      "threshold": [
+        0,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_amt_3",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_amt_3",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "pay_amt_3",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 0.0,
+        "max": 896040.0
+      },
+      "threshold": [
+        0,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_amt_4",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_amt_4",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "pay_amt_4",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 0.0,
+        "max": 621000.0
+      },
+      "threshold": [
+        0,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_amt_5",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_amt_5",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "pay_amt_5",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 0.0,
+        "max": 426529.0
+      },
+      "threshold": [
+        0,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "pay_amt_6",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "pay_amt_6",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C006",
+      "name": "value_in_range",
+      "column": "pay_amt_6",
+      "severity": "warning",
+      "passed": true,
+      "observed": {
+        "fraction": 0.0,
+        "min": 0.0,
+        "max": 528666.0
+      },
+      "threshold": [
+        0,
+        10000000
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C002",
+      "name": "numeric_type",
+      "column": "default_next_month",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C003",
+      "name": "null_fraction",
+      "column": "default_next_month",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.0,
+      "threshold": 0.0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C004",
+      "name": "value_in_domain",
+      "column": "default_next_month",
+      "severity": "error",
+      "passed": true,
+      "observed": [],
+      "threshold": [
+        0,
+        1
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C007",
+      "name": "primary_key_unique",
+      "column": "client_id",
+      "severity": "error",
+      "passed": true,
+      "observed": 0,
+      "threshold": 0,
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    },
+    {
+      "check_id": "C008",
+      "name": "duplicate_feature_rows",
+      "column": null,
+      "severity": "warning",
+      "passed": false,
+      "observed": 21,
+      "threshold": 0,
+      "affected_rows": 21,
+      "sample_ids": [
+        3601,
+        4090,
+        8298,
+        8378,
+        8575
+      ],
+      "detail": "identical feature vectors (different ids)"
+    },
+    {
+      "check_id": "C010",
+      "name": "target_rate_plausible",
+      "column": "default_next_month",
+      "severity": "warning",
+      "passed": true,
+      "observed": 0.2213,
+      "threshold": [
+        0.01,
+        0.6
+      ],
+      "affected_rows": 0,
+      "sample_ids": [],
+      "detail": ""
+    }
+  ],
+  "profile": {
+    "client_id": {
+      "null_frac": 0.0,
+      "mean": 14994.93252127482,
+      "median": 14992.0,
+      "p01": 300.64,
+      "p99": 29698.36,
+      "std": 8659.328323324618,
+      "skew": 0.000546213064056973,
+      "zero_frac": 0.0,
+      "n_unique": 29965
+    },
+    "credit_limit": {
+      "null_frac": 0.0,
+      "mean": 167442.00500584015,
+      "median": 140000.0,
+      "p01": 10000.0,
+      "p99": 500000.0,
+      "std": 129760.13522193949,
+      "skew": 0.9934913272313404,
+      "zero_frac": 0.0,
+      "n_unique": 81
+    },
+    "sex": {
+      "null_frac": 0.0,
+      "mean": 1.6037376939763057,
+      "median": 2.0,
+      "p01": 1.0,
+      "p99": 2.0,
+      "std": 0.4891282807667911,
+      "skew": -0.42420208539162696,
+      "zero_frac": 0.0,
+      "n_unique": 2
+    },
+    "education": {
+      "null_frac": 0.0,
+      "mean": 1.8427498748539963,
+      "median": 2.0,
+      "p01": 1.0,
+      "p99": 4.0,
+      "std": 0.7445130892279682,
+      "skew": 0.4891163714743966,
+      "zero_frac": 0.0,
+      "n_unique": 4
+    },
+    "marriage": {
+      "null_frac": 0.0,
+      "mean": 1.5572834974136494,
+      "median": 2.0,
+      "p01": 1.0,
+      "p99": 3.0,
+      "std": 0.5214310734189528,
+      "skew": 0.036357802470763846,
+      "zero_frac": 0.0,
+      "n_unique": 3
+    },
+    "age": {
+      "null_frac": 0.0,
+      "mean": 35.487969297513764,
+      "median": 34.0,
+      "p01": 22.0,
+      "p99": 60.0,
+      "std": 9.219459232802802,
+      "skew": 0.7320560018771355,
+      "zero_frac": 0.0,
+      "n_unique": 56
+    },
+    "pay_status_1": {
+      "null_frac": 0.0,
+      "mean": -0.016752878358084432,
+      "median": 0.0,
+      "p01": -2.0,
+      "p99": 3.0,
+      "std": 1.1234920336708256,
+      "skew": 0.734606476543325,
+      "zero_frac": 0.4918071082930085,
+      "n_unique": 11
+    },
+    "pay_status_2": {
+      "null_frac": 0.0,
+      "mean": -0.13185382946771232,
+      "median": 0.0,
+      "p01": -2.0,
+      "p99": 3.0,
+      "std": 1.1963216986749425,
+      "skew": 0.7920704147292569,
+      "zero_frac": 0.5249457700650759,
+      "n_unique": 11
+    },
+    "pay_status_3": {
+      "null_frac": 0.0,
+      "mean": -0.16439179042215918,
+      "median": 0.0,
+      "p01": -2.0,
+      "p99": 3.0,
+      "std": 1.1958775086234539,
+      "skew": 0.8414639807580238,
+      "zero_frac": 0.5260804271650259,
+      "n_unique": 11
+    },
+    "pay_status_4": {
+      "null_frac": 0.0,
+      "mean": -0.21892207575504755,
+      "median": 0.0,
+      "p01": -2.0,
+      "p99": 3.0,
+      "std": 1.1681751863572465,
+      "skew": 1.0007985621145068,
+      "zero_frac": 0.5491406641081261,
+      "n_unique": 11
+    },
+    "pay_status_5": {
+      "null_frac": 0.0,
+      "mean": -0.26450859335891874,
+      "median": 0.0,
+      "p01": -2.0,
+      "p99": 3.0,
+      "std": 1.1322198560633874,
+      "skew": 1.00932902114089,
+      "zero_frac": 0.5655598197897547,
+      "n_unique": 10
+    },
+    "pay_status_6": {
+      "null_frac": 0.0,
+      "mean": -0.2894376772901719,
+      "median": 0.0,
+      "p01": -2.0,
+      "p99": 3.0,
+      "std": 1.1490900996719136,
+      "skew": 0.9486089933470673,
+      "zero_frac": 0.543500750876022,
+      "n_unique": 10
+    },
+    "bill_amt_1": {
+      "null_frac": 0.0,
+      "mean": 51283.00977807442,
+      "median": 22438.0,
+      "p01": -81.0,
+      "p99": 350134.48000000004,
+      "std": 73658.1324033827,
+      "skew": 2.6625134563476505,
+      "zero_frac": 0.06601034540297013,
+      "n_unique": 22723
+    },
+    "bill_amt_2": {
+      "null_frac": 0.0,
+      "mean": 49236.36629400968,
+      "median": 21295.0,
+      "p01": -200.0,
+      "p99": 337505.08,
+      "std": 71195.56739201988,
+      "skew": 2.7038617399495495,
+      "zero_frac": 0.08262973469047222,
+      "n_unique": 22346
+    },
+    "bill_amt_3": {
+      "null_frac": 0.0,
+      "mean": 47067.91606874687,
+      "median": 20135.0,
+      "p01": -200.0,
+      "p99": 325254.0400000004,
+      "std": 69371.3523226792,
+      "skew": 3.0864938319303765,
+      "zero_frac": 0.09477724011346571,
+      "n_unique": 22026
+    },
+    "bill_amt_4": {
+      "null_frac": 0.0,
+      "mean": 43313.32988486568,
+      "median": 19081.0,
+      "p01": -212.72000000000003,
+      "p99": 305006.72000000003,
+      "std": 64353.514372934704,
+      "skew": 2.8205448315556856,
+      "zero_frac": 0.10562322709828133,
+      "n_unique": 21548
+    },
+    "bill_amt_5": {
+      "null_frac": 0.0,
+      "mean": 40358.33439012181,
+      "median": 18130.0,
+      "p01": -232.36,
+      "p99": 285879.88,
+      "std": 60817.13062279691,
+      "skew": 2.874925049467362,
+      "zero_frac": 0.11600200233605873,
+      "n_unique": 21010
+    },
+    "bill_amt_6": {
+      "null_frac": 0.0,
+      "mean": 38917.012280994495,
+      "median": 17124.0,
+      "p01": -332.08000000000004,
+      "p99": 279577.16000000015,
+      "std": 59574.147742361005,
+      "skew": 2.845137169446661,
+      "zero_frac": 0.1331553479058902,
+      "n_unique": 20604
+    },
+    "pay_amt_1": {
+      "null_frac": 0.0,
+      "mean": 5670.099315868513,
+      "median": 2102.0,
+      "p01": 0.0,
+      "p99": 66843.48000000053,
+      "std": 16571.849466625863,
+      "skew": 14.661594536980381,
+      "zero_frac": 0.17413649257467045,
+      "n_unique": 7943
+    },
+    "pay_amt_2": {
+      "null_frac": 0.0,
+      "mean": 5927.983180377107,
+      "median": 2010.0,
+      "p01": 0.0,
+      "p99": 76651.72,
+      "std": 23053.45664450553,
+      "skew": 30.438612921256983,
+      "zero_frac": 0.17904221591857167,
+      "n_unique": 7899
+    },
+    "pay_amt_3": {
+      "null_frac": 0.0,
+      "mean": 5231.688836976473,
+      "median": 1804.0,
+      "p01": 0.0,
+      "p99": 70000.0,
+      "std": 17616.361124466413,
+      "skew": 17.20817659893814,
+      "zero_frac": 0.19813115301184717,
+      "n_unique": 7518
+    },
+    "pay_amt_4": {
+      "null_frac": 0.0,
+      "mean": 4831.617453695979,
+      "median": 1500.0,
+      "p01": 0.0,
+      "p99": 67139.84000000014,
+      "std": 15674.464537588216,
+      "skew": 12.898506491831633,
+      "zero_frac": 0.21281495077590523,
+      "n_unique": 6937
+    },
+    "pay_amt_5": {
+      "null_frac": 0.0,
+      "mean": 4804.897046554313,
+      "median": 1500.0,
+      "p01": 0.0,
+      "p99": 65627.16000000003,
+      "std": 15286.372297832684,
+      "skew": 11.121741740064403,
+      "zero_frac": 0.22265976973135324,
+      "n_unique": 6897
+    },
+    "pay_amt_6": {
+      "null_frac": 0.0,
+      "mean": 5221.498014350075,
+      "median": 1500.0,
+      "p01": 0.0,
+      "p99": 82760.80000000024,
+      "std": 17786.976864387987,
+      "skew": 10.635093970597957,
+      "zero_frac": 0.23834473552477892,
+      "n_unique": 6939
+    },
+    "default_next_month": {
+      "null_frac": 0.0,
+      "mean": 0.22125813449023862,
+      "median": 0.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "std": 0.41510085852109635,
+      "skew": 1.3430975413591215,
+      "zero_frac": 0.7787418655097614,
+      "n_unique": 2
+    }
+  }
+}

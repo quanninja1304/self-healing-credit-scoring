@@ -1,0 +1,61 @@
+# Central configuration. Environment variables override selected keys (see src/creditscore/config.py).
+project:
+  name: agentic-credit-scoring
+  seed: 42
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  reference: data/reference
+  artifacts: artifacts
+  reports: reports
+
+data:
+  primary:
+    name: uci_taiwan_default
+    url: https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip
+    sha256: 56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602
+    member: "default of credit card clients.xls"
+    licence: CC BY 4.0
+  supplementary:
+    name: uci_german_credit
+    url: https://archive.ics.uci.edu/static/public/144/statlog+german+credit+data.zip
+    sha256: e12d9d5def6845c0622634a1cd2ab87fa470668c4298f1ec52a4e403376a435b
+    member: german.data
+    licence: CC BY 4.0
+  target: default_next_month
+  id_column: client_id
+  protected: [sex, marriage, age]
+  split: {train: 0.6, valid: 0.2, test: 0.2}
+
+features:
+  winsor_quantiles: [0.01, 0.99]
+  woe_bins: 6
+  iv_min: 0.02          # drop features with IV below this (scorecard only)
+  corr_max: 0.90        # drop one of a pair with |rho| above this (scorecard only)
+
+training:
+  cv_folds: 5
+  optuna_trials: 40
+  optuna_trials_fast: 8
+  bootstrap_iterations: 500
+  cost_fn: 5.0           # cost of approving a defaulter (relative)
+  cost_fp: 1.0           # cost of declining a good payer (relative)
+  champion_min_auc_gain: 0.005  # GBM must beat the WOE scorecard by this on validation, else scorecard wins
+
+scoring:
+  pdo: 20               # points to double the odds
+  base_score: 600
+  base_odds: 19         # good:bad odds at base score (PD = 5%)
+
+database:
+  url: sqlite:///artifacts/creditscore.db
+
+llm:
+  provider: mock        # mock | anthropic | ollama | openrouter
+  anthropic_model: claude-opus-5-5
+  openrouter_model: anthropic/claude-haiku-5.5   # any OpenRouter model id that supports structured_outputs
+  openrouter_url: https://openrouter.ai/api/v1
+  ollama_model: llama3.1
+  ollama_url: http://localhost:11434
+  timeout_s: 60

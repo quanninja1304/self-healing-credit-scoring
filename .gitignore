@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.db
+artifacts/
+data/raw/*.zip
+data/raw/*.parquet
+data/processed/
+data/reference/
+*.egg-info/
+# third-party paper (arXiv:2608.01955); cited by id in docs, not redistributed
+agen_selfhelath.pdf
